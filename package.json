@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "deploy:nginx": "powershell -ExecutionPolicy Bypass -File scripts/deploy-nginx.ps1",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -21,7 +20,9 @@
     "sweetalert2": "^11.26.24",
     "vue": "^3.5.18",
     "vue-router": "^4.5.1",
-    "vue3-apexcharts": "^1.11.1"
+    "vue3-apexcharts": "^1.11.1",
+    "fflate": "0.8.2",
+    "bootstrap": "5.3.8"
   },
   "devDependencies": {
     "@types/crypto-js": "^4.2.2",

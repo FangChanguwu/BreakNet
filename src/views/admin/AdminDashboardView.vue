@@ -16,6 +16,7 @@
           </div>
         </section>
 
+        <RuntimeAjiasu :api="http" />
         <div v-if="isInitialLoading" class="loading-state">
           <div class="spinner"></div>
           <p>正在拉取运行状态...</p>
@@ -170,6 +171,7 @@ import { useDocumentVisibility } from "@vueuse/core";
 import { useRouter } from "vue-router";
 import type { ApexOptions } from "apexcharts";
 import http from "@/utils/http";
+import RuntimeAjiasu from "@/components/admin/RuntimeAjiasu.vue";
 import { useAuthStore } from "@/stores/auth";
 
 type DashboardResponse = {

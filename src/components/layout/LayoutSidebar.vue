@@ -14,6 +14,7 @@
   <aside class="sidebar" :class="{ 'is-open': isOpen }">
     <div class="sidebar-header">
       <router-link to="/panel" class="brand-link" @click="handleNavigate">
+        <img src="/images/breaknet-mascot-20261201.png" class="brand-mark" alt="" width="46" height="46" decoding="async" />
         <h1 class="brand-title">Break Net.</h1>
       </router-link>
 
@@ -34,12 +35,6 @@
         个人中心
       </router-link>
 
-      <router-link v-if="authStore.isPremium" to="/game/spy" class="nav-item" active-class="is-active" @click="handleNavigate">
-        谁是卧底？！
-      </router-link>
-      <router-link to="/game/notez" class="nav-item" active-class="is-active" @click="handleNavigate">
-        Notez
-      </router-link>
 
       <div class="nav-group">
         <div
@@ -176,6 +171,21 @@
         </transition>
       </div>
 
+      <div class="nav-group">
+        <div class="nav-item group-title" role="button" tabindex="0" :class="{ 'is-active': route.path === '/wmti' || route.path.startsWith('/game/') }" :aria-expanded="isGamesMenuOpen" @click="isGamesMenuOpen = !isGamesMenuOpen" @keydown.enter.prevent="isGamesMenuOpen = !isGamesMenuOpen" @keydown.space.prevent="isGamesMenuOpen = !isGamesMenuOpen">
+          <span class="nav-label"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 7h12l3 11a2 2 0 0 1-3 2l-4-3h-4l-4 3a2 2 0 0 1-3-2L6 7Zm1 4v5m-2-2h4m6-2h.01m3 3h.01"/></svg>小游戏</span>
+          <svg class="arrow" :class="{ 'arrow-down': isGamesMenuOpen }" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <Transition name="expand">
+          <div class="sub-menu" v-show="isGamesMenuOpen">
+            <router-link to="/wmti" class="sub-item" active-class="sub-active" @click="handleNavigate">WMTI</router-link>
+            <router-link v-if="authStore.isPremium" to="/game/spy" class="sub-item" active-class="sub-active" @click="handleNavigate">谁是卧底？！</router-link>
+            <router-link to="/game/notez" class="sub-item" active-class="sub-active" @click="handleNavigate">Notez</router-link>
+            <router-link to="/game/rngdle" class="sub-item" active-class="sub-active" @click="handleNavigate">RNGdle</router-link>
+          </div>
+        </Transition>
+      </div>
+
       <div class="nav-group" v-if="authStore.isAdmin">
         <div
           class="nav-item group-title"
@@ -242,6 +252,7 @@ const isOpen = ref(false);
 const isMobile = ref(false);
 const isAdminMenuOpen = ref(false);
 const isMaimaiMenuOpen = ref(false);
+const isGamesMenuOpen = ref(false);
 
 const toggleSidebar = () => {
   isOpen.value = !isOpen.value;
@@ -273,6 +284,9 @@ watch(
 watch(
   () => route.path,
   (path) => {
+    if (path === '/wmti' || path.startsWith('/game/')) {
+      isGamesMenuOpen.value = true;
+    }
     if (path.startsWith("/maimai")) {
       isMaimaiMenuOpen.value = true;
     }
@@ -311,8 +325,19 @@ watch(
 }
 
 .brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+.brand-mark {
+  display: block;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  flex: 0 0 46px;
 }
 
 .brand-title {

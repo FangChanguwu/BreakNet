@@ -1,0 +1,122 @@
+/* BreakNet skin only. Keep MiaView's 80px transport and runtime unchanged. */
+:root {
+  --ui-font-size: 14px;
+  --surface: #111111;
+  --panel: #111111;
+  --elevated: #1a1a1a;
+  --control: rgba(255, 255, 255, .045);
+  --border: rgba(255, 255, 255, .11);
+  --control-border: rgba(255, 255, 255, .11);
+  --text: #f4f0ea;
+  --muted: #98948e;
+  --disabled: #625f5a;
+  --accent: #ff5c1a;
+  --accent-soft: rgba(255, 92, 26, .12);
+  --accent-border: rgba(255, 92, 26, .38);
+  --hover: rgba(255, 255, 255, .075);
+  --pressed: rgba(255, 92, 26, .12);
+  --slider-rail: rgba(255, 255, 255, .13);
+  --slider-fill: #ff5c1a;
+  font-family: "Segoe UI Variable", "SF Pro Display", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+}
+
+:root[data-theme="light"] {
+  --surface: #faf9f6;
+  --panel: #faf9f6;
+  --elevated: #ffffff;
+  --control: rgba(20, 18, 16, .045);
+  --border: rgba(17, 16, 15, .12);
+  --control-border: rgba(17, 16, 15, .12);
+  --text: #11100f;
+  --muted: #625f5a;
+  --disabled: #a29e98;
+  --accent: #ff5c1a;
+  --hover: rgba(20, 18, 16, .075);
+  --pressed: rgba(255, 92, 26, .12);
+  --slider-rail: rgba(17, 16, 15, .12);
+  --slider-fill: #ff5c1a;
+}
+
+button, select {
+  border-radius: 8px;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+button:disabled { opacity: .55; }
+
+#transport {
+  padding: 8px 14px;
+}
+
+.progress-row {
+  height: 20px;
+  margin-bottom: 6px;
+  gap: 12px;
+}
+
+.control-row { height: 34px; gap: 8px; }
+.control-row button { min-height: 34px; padding: 5px 12px; }
+
+#play {
+  min-width: 64px;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#play:hover:not(:disabled) { background: rgba(255, 92, 26, .19); }
+#chart-title { margin-inline: 4px 10px; font-size: 12px; }
+#time { font-size: 12px; }
+#theme-toggle, #fps { display: none; }
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+input[type="range"]::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+#status {
+  border-radius: 10px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, .12);
+}
+
+#settings-panel { padding: 18px; }
+.settings-heading { margin-bottom: 20px; }
+.select-setting select { padding: 7px 9px; }
+#settings-toggle[aria-expanded="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  #transport { padding: 8px 10px; }
+  .control-row { height: 36px; gap: 6px; }
+  .control-row button { min-height: 36px; padding: 5px 10px; font-size: 13px; }
+  #play { min-width: 58px; }
+}
+
+@media (max-width: 480px) {
+  #chart-title { display: none; }
+  #restart { margin-right: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button, select { transition: none; }
+}

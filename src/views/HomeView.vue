@@ -63,7 +63,7 @@
     <div class="main-content">
       <div class="brand-layer">
         <div class="brand-wrapper" :class="{ 'is-active': startTextAnim }">
-          <img src="../assets/pic/logo.png" class="login-logo" />
+          <img src="/images/breaknet-mascot-20261201.png" class="login-logo" alt="BreakNet" width="576" height="576" />
           <h1 class="login-title">
             <span
               v-for="(char, index) in titleChars"
@@ -382,7 +382,7 @@ const handleRegisterReq = async (data: any) => {
   }
 
   .login-logo {
-    height: 64px;
+    height: 88px;
     margin-right: 0;
     top: 0;
   }

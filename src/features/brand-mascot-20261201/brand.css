@@ -1,0 +1,11 @@
+/* The original transparent artwork is shared by every brand placement. */
+.brand-link .brand-mark[data-v-a427afec]{
+  display:block;width:46px;height:46px;object-fit:contain;flex:0 0 46px;
+}
+.footer-brand .footer-logo[data-v-776477e8]{
+  display:block;width:52px;height:52px;object-fit:contain;filter:none;opacity:1;
+}
+.brand-wrapper .login-logo[data-v-e0a6330e]{aspect-ratio:1;object-fit:contain}
+@media(max-width:680px){
+  .brand-wrapper .login-logo[data-v-e0a6330e]{height:88px;width:88px}
+}

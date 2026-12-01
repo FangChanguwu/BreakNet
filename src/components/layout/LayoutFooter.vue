@@ -2,7 +2,9 @@
   <footer class="site-footer">
     <div class="footer-content">
       <img
-        src="@/assets/pic/logo.png"
+        src="/images/breaknet-mascot-20261201.png"
+        width="576"
+        height="576"
         alt="BreakNet Logo"
         class="footer-logo"
       />
@@ -47,10 +49,11 @@ const currentYear = new Date().getFullYear();
 }
 
 .footer-logo {
-  height: 56px;
-  width: auto;
+  height: 52px;
+  width: 52px;
+  object-fit: contain;
   margin-bottom: 4px;
-  opacity: 0.86;
+  opacity: 1;
   transition: transform 0.3s ease;
 }
 
@@ -102,7 +105,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .footer-logo {
-    height: 40px;
+    height: 52px;
   }
 
   .footer-links {

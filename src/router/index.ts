@@ -106,6 +106,11 @@ const router = createRouter({
       component: AppShell,
       children: [
         {
+          path: "game/rngdle",
+          name: "game-rngdle",
+          component: () => import("@/views/game/RngdleView.vue"),
+        },
+        {
           path: "panel",
           name: "panel",
           component: PanelView,
