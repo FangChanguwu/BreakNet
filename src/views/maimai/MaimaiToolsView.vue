@@ -45,7 +45,7 @@ const tools: ToolItem[] = [
     type: "EXE",
     description: "用于解包 maimai 的 app 与 opt 文件。",
     fileName: "unsega.exe",
-    url: "https://assets.fangchang.asia/tool/unsega.exe",
+    url: "https://cdn.breakdx.net/tool/unsega.exe",
   },
   {
     name: "maimai_dumper",
@@ -53,7 +53,7 @@ const tools: ToolItem[] = [
     type: "EXE",
     description: "读取 maimai hdd 的 StreamingAssets，并导出收藏品与乐曲信息。",
     fileName: "maimai_dumper.exe",
-    url: "https://assets.fangchang.asia/tool/maimai_dumper.exe",
+    url: "https://cdn.breakdx.net/tool/maimai_dumper.exe",
   },
 ];
 </script>

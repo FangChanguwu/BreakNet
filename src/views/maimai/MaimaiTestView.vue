@@ -206,7 +206,7 @@ const formatAssetId = (value?: number | string | null) => {
 };
 
 const iconUrl = computed(() =>
-  `https://assets.breakdx.net/maimai/icon/UI_Icon_${formatAssetId(previewData.value?.iconId as number | undefined)}.png`,
+  `https://cdn.breakdx.net/maimai/icon/UI_Icon_${formatAssetId(previewData.value?.iconId as number | undefined)}.png`,
 );
 
 const addLog = (title: string, request: unknown, response: unknown, error = false) => {

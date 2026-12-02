@@ -192,7 +192,7 @@ const visibleItems = computed(() => filteredItems.value.slice(0, visibleLimit.va
 
 const getImageUrl = (item: MaimaiCollectionItem) => {
   const meta = categoryMetaMap.get(item.category) || categories[0];
-  return `https://assets.breakdx.net/maimai/${meta.assetPath}/${meta.assetPrefix}_${item.paddedId}.png`;
+  return `https://cdn.breakdx.net/maimai/${meta.assetPath}/${meta.assetPrefix}_${item.paddedId}.png`;
 };
 
 const getTitleBackgroundUrl = (item: MaimaiCollectionItem) => {

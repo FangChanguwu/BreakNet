@@ -563,7 +563,7 @@ import http from "@/utils/http";
 
 type DisplayedRoomPlayer = RoomPlayer & { isPlaceholder?: boolean };
 
-const GUEST_AVATAR_URL = "https://assets.breakdx.net/maimai/icon/UI_Icon_106004.png";
+const GUEST_AVATAR_URL = "https://cdn.breakdx.net/maimai/icon/UI_Icon_106004.png";
 const BACKGROUND_COVER_TARGET = 12;
 const BACKGROUND_COVER_POOL_SIZE = 36;
 const BACKGROUND_COVER_TIMEOUT_MS = 4500;
@@ -1025,7 +1025,7 @@ const loadBackgroundAssets = async () => {
     const shuffled = [...candidateSongs].sort(() => Math.random() - 0.5).slice(0, BACKGROUND_COVER_POOL_SIZE);
     const coverUrls = shuffled.map((song) => {
       const formattedId = String(song.id).slice(-4).padStart(6, "0");
-      return `http://assets.breakdx.net/maimai/jacket/UI_Jacket_${formattedId}.png`;
+      return `https://cdn.breakdx.net/maimai/jacket/UI_Jacket_${formattedId}.png`;
     });
     backgroundCovers.value = await preloadBackgroundCovers(coverUrls, BACKGROUND_COVER_TARGET);
     if (backgroundCovers.value.length) {

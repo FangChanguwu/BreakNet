@@ -279,7 +279,7 @@ const formatAssetId = (value?: number | string | null) => {
 };
 
 const getIconUrl = (iconId?: number | string | null) =>
-  `https://assets.breakdx.net/maimai/icon/UI_Icon_${formatAssetId(iconId)}.png`;
+  `https://cdn.breakdx.net/maimai/icon/UI_Icon_${formatAssetId(iconId)}.png`;
 
 const getTicketImage = (chargeId: number) => `/maimai/ticket/${chargeId}.png`;
 

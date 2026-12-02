@@ -751,7 +751,7 @@ const formatAssetId = (value?: number | string | null) => {
 };
 
 const getIconUrl = (iconId?: number | string | null) => {
-  return `http://assets.fangchang.asia/maimai/icon/UI_Icon_${formatAssetId(iconId)}.png`;
+  return `https://cdn.breakdx.net/maimai/icon/UI_Icon_${formatAssetId(iconId)}.png`;
 };
 
 const handleIconError = (event: Event) => {

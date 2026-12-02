@@ -1,5 +1,5 @@
 const PLAYER_BASE = "/miaview/7f5af934946419d82bcc";
-const ASSET_BASE = "https://assets.breakdx.net/maimai";
+const ASSET_BASE = "https://cdn.breakdx.net/maimai";
 const DIFFICULTIES = {
   2: "BASIC",
   3: "ADVANCED",
@@ -17,9 +17,9 @@ export function songPreviewResources(id) {
   return {
     chartId,
     audioId,
-    chartUrl: `${ASSET_BASE}/maidata/${chartId}.txt`,
-    audioUrl: `${ASSET_BASE}/mp3/${audioId}.mp3`,
-    coverUrl: `${ASSET_BASE}/jacket/UI_Jacket_${audioId.padStart(6, "0")}.png`,
+    chartUrl: `${ASSET_BASE}/maidata/${chartId}.txt?v=r2-cors1`,
+    audioUrl: `${ASSET_BASE}/mp3/${audioId}.mp3?v=r2-cors1`,
+    coverUrl: `${ASSET_BASE}/jacket/UI_Jacket_${audioId.padStart(6, "0")}.png?v=r2-cors1`,
   };
 }
 

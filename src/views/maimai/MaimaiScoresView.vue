@@ -467,7 +467,7 @@ const formatAssetId = (value?: number | string | null) => {
 };
 
 const getIconUrl = (value?: number | string | null) =>
-  `https://assets.breakdx.net/maimai/icon/UI_Icon_${formatAssetId(value)}.png`;
+  `https://cdn.breakdx.net/maimai/icon/UI_Icon_${formatAssetId(value)}.png`;
 
 const AccountOption = defineComponent({
   name: "AccountOption",
@@ -481,7 +481,7 @@ const AccountOption = defineComponent({
           class: "account-avatar",
           src: getIconUrl(props.account.preview?.iconId),
           onError: (event: Event) => {
-            (event.target as HTMLImageElement).src = "https://assets.breakdx.net/maimai/icon/UI_Icon_106004.png";
+            (event.target as HTMLImageElement).src = "https://cdn.breakdx.net/maimai/icon/UI_Icon_106004.png";
           },
         }),
         h("div", { class: "account-option-copy" }, [
@@ -977,7 +977,7 @@ const getCardStyle = (difficultyKey: string) => {
 
 const getCoverUrl = (id: string) => {
   const formattedId = id.slice(-4).padStart(6, "0");
-  return `https://assets.breakdx.net/maimai/jacket/UI_Jacket_${formattedId}.png`;
+  return `https://cdn.breakdx.net/maimai/jacket/UI_Jacket_${formattedId}.png`;
 };
 
 const getRankName = (achievement: number) => {
@@ -1047,7 +1047,7 @@ const getSyncImage = (status: number) => {
 };
 
 const handleCoverError = (event: Event) => {
-  (event.target as HTMLImageElement).src = "https://assets.breakdx.net/maimai/icon/UI_Icon_106004.png";
+  (event.target as HTMLImageElement).src = "https://cdn.breakdx.net/maimai/icon/UI_Icon_106004.png";
 };
 
 watch(

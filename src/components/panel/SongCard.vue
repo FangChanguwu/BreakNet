@@ -15,7 +15,7 @@
 
     <div v-else-if="songData" class="song-info">
       <img
-        :src="`http://assets.fangchang.asia/maimai/jacket/UI_Jacket_${formatJacketId(songData.id)}.png`"
+        :src="`https://cdn.breakdx.net/maimai/jacket/UI_Jacket_${formatJacketId(songData.id)}.png`"
         alt="Cover"
         class="song-cover"
         @error="handleImageError"

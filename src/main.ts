@@ -16,3 +16,7 @@ app.use(VueApexCharts);
 
 app.use(router);
 app.mount("#app");
+
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  void navigator.serviceWorker.register("/cdn-assets-worker.js", { scope: "/", updateViaCache: "none" }).catch(() => {});
+}

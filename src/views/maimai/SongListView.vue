@@ -571,7 +571,7 @@ const fetchData = async () => {
 
 const getCoverUrl = (id: string) => {
   const formattedId = id.slice(-4).padStart(6, "0");
-  return `http://assets.fangchang.asia/maimai/jacket/UI_Jacket_${formattedId}.png`;
+  return `https://cdn.breakdx.net/maimai/jacket/UI_Jacket_${formattedId}.png`;
 };
 
 const handleImgError = (e: Event) => {

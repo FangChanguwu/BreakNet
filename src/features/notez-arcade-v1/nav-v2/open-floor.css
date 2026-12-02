@@ -1,0 +1,85 @@
+/* The gallery and shop remain document pages. Only the playable pack room fills the viewport. */
+.notez-idle-page:has(.na-shell[data-room="draw"] .nb-room) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+}
+.notez-page-panels:has(.na-shell[data-room="draw"] .nb-room) {
+  flex: 1 0 auto;
+  align-items: stretch;
+}
+.notez-draw-page:has(.na-shell[data-room="draw"] .nb-room) {
+  display: grid;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.song-collection.na-shell[data-room="draw"]:has(.nb-room) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.na-shell[data-room="draw"] .nb-root:has(> .nb-room) {
+  display: grid;
+  flex: 1;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.na-shell[data-room="draw"] .nb-room {
+  --model-height: clamp(150px, min(48dvh, 96vw), 520px);
+  --card-width: clamp(112px, min(43vw, 27dvh), 222px);
+  grid-template-rows: minmax(6px, 2.7fr) var(--model-height) auto auto minmax(8px, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  overflow: visible;
+}
+.na-shell[data-room="draw"] .nb-stage {
+  grid-row: 2;
+  width: 100%;
+  max-width: none;
+  height: var(--model-height);
+}
+/* Keep the stage open to page-wide effects without rasterizing a full-width WebGL canvas. */
+.na-shell[data-room="draw"] .nb-avatar {
+  width: min(100%, calc(var(--model-height) * 1.42));
+  margin-inline: auto;
+}
+.na-shell[data-room="draw"] .nb-stack { --cw: var(--card-width); }
+.na-shell[data-room="draw"] .nb-progress {
+  inset-inline: auto;
+  left: min(calc(100% - 32px), calc(50% + var(--card-width) * .5 + 22px));
+  top: calc(50% - var(--card-width) * .7);
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.na-shell[data-room="draw"] .nb-card-skill { grid-row: 3; }
+.na-shell[data-room="draw"] .nb-main-actions { grid-row: 4; }
+.na-shell[data-room="draw"] .nb-main-actions:empty { display: none; }
+.na-shell[data-room="draw"] .nb-rack {
+  grid-row: 6;
+  align-self: end;
+  max-width: min(100%, 76rem);
+  padding: 9px 10px 5px;
+}
+@media (max-width: 640px) {
+  .notez-idle-page:has(.na-shell[data-room="draw"] .nb-room) {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-height: 540px) {
+  .na-shell[data-room="draw"] .nb-room {
+    --model-height: clamp(120px, 33dvh, 174px);
+    --card-width: min(29vw, 21dvh);
+    grid-template-rows: minmax(0, 2fr) var(--model-height) auto auto minmax(3px, 1fr) auto;
+  }
+  .na-shell[data-room="draw"] .nb-rack { padding-block: 7px 3px; }
+  .na-shell[data-room="draw"] .nb-card-skill { margin-block: 0 3px; }
+}

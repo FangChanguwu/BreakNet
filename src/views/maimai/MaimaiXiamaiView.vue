@@ -378,7 +378,7 @@ const formatAssetId = (value?: number | string | null) => {
 };
 
 const getIconUrl = (iconId?: number | string | null) =>
-  `https://assets.breakdx.net/maimai/icon/UI_Icon_${formatAssetId(iconId)}.png`;
+  `https://cdn.breakdx.net/maimai/icon/UI_Icon_${formatAssetId(iconId)}.png`;
 
 const AccountOption = defineComponent({
   name: "AccountOption",
@@ -398,7 +398,7 @@ const AccountOption = defineComponent({
           onError: (event: Event) => {
             const image = event.target as HTMLImageElement;
             image.onerror = null;
-            image.src = "https://assets.breakdx.net/maimai/icon/UI_Icon_106004.png";
+            image.src = "https://cdn.breakdx.net/maimai/icon/UI_Icon_106004.png";
           },
         }),
         h("div", { class: "account-option-copy" }, [

@@ -137,7 +137,7 @@ const videoTitles = [
   "Eureka",
   "Åntinomiε",
 ];
-const videoBaseUrl = "https://assets.fangchang.asia/net/src/bg";
+const videoBaseUrl = "https://cdn.breakdx.net/net/src/bg";
 const videoList = videoTitles.map((title) => ({
   title,
   url: `${videoBaseUrl}/${encodeURIComponent(title)}.mp4`,

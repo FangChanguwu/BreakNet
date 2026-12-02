@@ -360,7 +360,7 @@ const LEGACY_STORAGE_KEY = "breaknet-notez-idle-v1";
 const TUTORIAL_STORAGE_KEY = "breaknet-notez-tutorial-complete-v1";
 const BUTTON_UNPRESSED = "/notez/UI_Button_Unpressed.png";
 const BUTTON_PRESSED = "/notez/UI_Button_Pressed.png";
-const JACKET_CDN_BASE = "https://assets.breakdx.net/maimai/jacket";
+const JACKET_CDN_BASE = "https://cdn.breakdx.net/maimai/jacket";
 const partnerImageFiles: Record<string, [string, string?, string?]> = {
   deluxekuma: ["Deluxekuma.png"],
   milk: ["Milk_1.png", "Milk_2.png", "Milk_3.png"],
