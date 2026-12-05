@@ -1,0 +1,7 @@
+.ni-claimed-toast{position:fixed;inset:auto auto calc(86px + env(safe-area-inset-bottom,0px)) 50%;left:50dvw;transform:translateX(-50%);z-index:104;box-sizing:border-box;width:fit-content;max-width:calc(100vw - 28px);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 15px 9px 10px;margin:0;border:1px solid #fff4e233;border-radius:999px;background:#392e29;color:#fff8eb;box-shadow:0 4px 16px #492c202d;font:650 13px/1.35 system-ui,"Microsoft YaHei",sans-serif;letter-spacing:.015em;pointer-events:none;animation:ni-claimed-in .18s ease-out both}
+.ni-claimed-check{display:grid;place-items:center;flex:none;width:19px;height:19px;border-radius:50%;background:#ffe5c8;color:#874621}
+.ni-claim-flight{position:fixed;inset:0;overflow:hidden;z-index:103;pointer-events:none!important;user-select:none}
+.ni-claim-flight>img{box-sizing:border-box;display:block;position:absolute;left:0;top:0;max-width:none;max-height:none;object-fit:contain;transform-origin:center;will-change:transform,opacity;opacity:0;pointer-events:none!important;filter:drop-shadow(0 3px 3px #54331d29)}
+@keyframes ni-claimed-in{from{opacity:0;transform:translate(-50%,5px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:640px){.ni-claimed-toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.ni-claimed-toast{animation:none}.ni-claim-flight{display:none}}

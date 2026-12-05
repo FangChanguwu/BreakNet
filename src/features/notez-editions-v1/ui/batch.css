@@ -1,0 +1,31 @@
+/* Keep single-open centered; the two auxiliary actions occupy opposite sides. */
+/* Anchor the teleported dock to the actual mobile viewport as the number picker opens. */
+@media(max-width:640px){.na-dock{left:50dvw;top:calc(100dvh - 9px - env(safe-area-inset-bottom,0px));bottom:auto;transform:translate(-50%,-100%)}}
+.nb-root .nb-batch-link,.nb-root .nb-batch-cancel{border:0;background:transparent;color:#775c4b;padding:6px 8px;min-height:38px;font-family:inherit;font-size:13px;font-weight:650;line-height:1.25;white-space:nowrap;border-radius:999px;cursor:pointer}
+.nb-root .nb-batch-trigger,.nb-root .nb-batch-all,.nb-root .nb-batch-back{position:absolute;inset-inline-end:calc(100% + 7px)}
+.nb-root .nb-batch-all{inset-inline-start:calc(100% + 7px);inset-inline-end:auto}
+.nb-root .nb-batch-link:hover,.nb-root .nb-batch-cancel:hover{background:#fff1de;color:#653311}
+.nb-root :is(.nb-batch-link,.nb-batch-cancel,.nb-batch-step button,.nb-receipt-groups):focus-visible{outline:2px solid #ae4a0a;outline-offset:2px}
+.nb-root .nb-batch-pick{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.2vw,10px);max-width:100%;outline:0}
+.nb-root .nb-batch-step{display:inline-flex;border-radius:999px;align-items:center;line-height:1;border:1px solid #dfccba;background:#fff8ef;overflow:hidden;color:#634535;white-space:nowrap}
+.nb-batch-step button{padding:0;border:0;color:inherit;background:transparent;min-height:40px;min-width:36px;font-size:18px;cursor:pointer}
+.nb-batch-step button:disabled{opacity:.33;cursor:default}
+.nb-batch-step output{min-width:35px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.nb-root .nb-batch-pick>.nb-action{min-width:88px;padding-inline:16px}
+.nb-root .nb-batch-receipt{position:relative;display:flex;flex-direction:column;gap:9px;width:min(39rem,100%);height:100%;max-height:100%;min-height:0;min-width:0;z-index:3;padding:3px clamp(3px,1.5vw,15px) 8px;outline:0;color:var(--nb-ink)}
+.nb-stage:has(.nb-batch-receipt)::before,.nb-stage:has(.nb-batch-receipt) .nb-dais,.nb-stage:has(.nb-batch-receipt) .nb-avatar{display:none}
+.nb-batch-receipt .nb-receipt-head{display:flex;align-items:baseline;gap:7px;justify-content:space-between;flex:none;min-width:0}
+.nb-receipt-head h3{margin:0;font-size:clamp(18px,3.1vw,25px);letter-spacing:-.025em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-receipt-head strong{color:#755d51;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nb-receipt-stats{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:#765745;font-variant-numeric:tabular-nums}
+.nb-receipt-stats b,.nb-receipt-stats span{padding:2px 7px;border-radius:99px;background:#f6ebdf}
+.nb-root .nb-receipt-stats [data-rank="UR"]{background:#e5d9fc;color:#633fa1}.nb-root .nb-receipt-stats [data-rank="SSR"]{background:#f9e6b4;color:#775413}
+.nb-receipt-groups{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cfbba5 transparent;padding-inline-end:6px}
+.nb-receipt-pack{padding:7px 0;border-top:1px solid #e0d4c8}
+.nb-receipt-pack h4{margin:0 0 4px;font-size:11px;font-weight:650;font-variant-numeric:tabular-nums;color:#826e5e}
+.nb-receipt-pack ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));column-gap:12px;margin:0;padding:0;list-style:none}
+.nb-receipt-pack li{min-width:0;display:flex;gap:7px;align-items:center;padding:2px 0;line-height:1.3;font-size:13px}
+.nb-receipt-pack li>b{min-width:29px;text-align:center;padding:2px 3px;border-radius:4px;font-size:10px;background:#e7eaed;color:#46546b;letter-spacing:.035em}
+.nb-receipt-pack li[data-rank="UR"]>b{background:#e5d9fc;color:#633fa1}.nb-receipt-pack li[data-rank="SSR"]>b{background:#f9e6b4;color:#775413}.nb-receipt-pack li[data-rank="R"]>b{background:#deedfc;color:#37597c}
+.nb-receipt-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nb-receipt-new{font-size:9px;font-weight:800;color:#a54f18;letter-spacing:.05em;flex:none}
+@media(max-height:540px){.nb-root .nb-batch-receipt{gap:3px}.nb-receipt-head h3{font-size:16px}.nb-receipt-pack{padding-block:3px}}

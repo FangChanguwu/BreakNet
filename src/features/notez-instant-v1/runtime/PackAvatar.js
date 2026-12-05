@@ -1,0 +1,49 @@
+import {b as defineComponent,r as ref,w as watch,A as onMounted,R as onUnmounted,f as h} from '../index-BNKpMkh4.js';
+import {posterURL,colorsFor,splitSKU,material,openingTime} from '../notez-editions-v1/edition-style.js';
+import {paperFrame} from '../notez-editions-v1/open-pose.js';
+import {bindGestures,warmModel,leaveModel,turnURL} from './model-intent.js';
+export {posterURL,colorsFor};
+const fill={position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'},clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),step=Math.PI/4;
+export default defineComponent({name:'NotezPackAvatar',props:{sku:String,base:String,tier:String,opening:Boolean},setup(props,{expose}){
+  const box=ref(null),canvas=ref(null),coat=ref(null),paper=ref(null),live=ref(false),closed=ref(true),settled=ref(false),hasAtlas=ref(false),sprite=ref(0),media=matchMedia('(prefers-reduced-motion: reduce)');
+  const current=()=>props.sku||((props.base&&props.tier)?`${props.base}-${props.tier}`:'standard-mid');
+  let latest='',stage=null,mounted=false,booting=false,deadGL=false,serial=0,io=null,unwire=null,visible=true,relativeYaw=0,pitch=0,zFactor=1,drag=false,asked='';
+  let flight=null,fold=null,shake=null,shaking='',bootFrame=0,bootTimer=0;
+  const cache=new Map();
+  function diag(){if(!box.value)return;box.value.dataset.yaw=String(+relativeYaw.toFixed(4));box.value.dataset.turnFrame=String(sprite.value);}
+  function poseProxy(){if(!coat.value)return;const residual=hasAtlas.value?relativeYaw-Math.round(relativeYaw/step)*step:relativeYaw;const hint=(!live.value&&closed.value)?` scaleX(${hasAtlas.value?1:.94+.06*Math.cos(residual)}) skewX(${Math.sin(residual)*(hasAtlas.value?.7:2.3)}deg)`:'';coat.value.style.transform=`scale(${zFactor}) translateY(${Math.sin(pitch)*-3}%)${hint}`;diag();}
+  function adjustYaw(dx,dy){if(!closed.value)return;relativeYaw+=dx;pitch=clamp(pitch+dy,-.75,.36);sprite.value=((Math.round(relativeYaw/step)%8)+8)%8;stage?.setView({yaw:relativeYaw,pitch,zoom:zFactor});if(!live.value)atlas(latest);poseProxy();}
+  function adjustZoom(k){if(!closed.value)return;zFactor=clamp(zFactor*k,.80,1.24);stage?.setView({yaw:relativeYaw,pitch,zoom:zFactor});poseProxy();}
+  function atlas(key){if(!mounted||key!==latest||asked===key||live.value||!splitSKU(key))return;asked=key;const ready=()=>{if(mounted&&key===latest){hasAtlas.value=true;poseProxy();}};const old=cache.get(key);if(old){if(old.complete&&old.naturalWidth)ready();return;}const im=new Image();im.decoding='async';im.fetchPriority='high';cache.set(key,im);while(cache.size>3){const n=cache.keys().next().value,i=cache.get(n);if(n!==key&&!i.complete){i.onload=i.onerror=null;i.removeAttribute('src');}cache.delete(n);}im.onload=ready;im.onerror=()=>{if(cache.get(key)===im)cache.delete(key);};im.src=turnURL(key);}
+  function stopVisual(){fold?.cancel();fold=null;}
+  function stopShake(){shake?.cancel();shake=null;}
+  function proxyRumble(){stopShake();if(!shaking||live.value||media.matches||!paper.value?.animate)return;const amp=shaking==='UR'?1.5:1;shake=paper.value.animate([{transform:'translate(0px,0px) rotate(0deg)'},{transform:`translate(${amp}px,-.6px) rotate(${.45*amp}deg)`},{transform:`translate(${-amp}px,.35px) rotate(${-amp*.65}deg)`},{transform:`translate(${amp*.65}px,.55px) rotate(${amp*.23}deg)`},{transform:'translate(0px,0px) rotate(0deg)'}],{duration:170,iterations:Infinity,easing:'ease-in-out'});}
+  function rumble(on,rank='SSR'){shaking=on&&closed.value&&!media.matches&&!document.hidden&&visible&&(rank==='SSR'||rank==='UR')?rank:'';if(box.value)box.value.dataset.rumble=shaking;stage?.rumble(!!shaking,rank);proxyRumble();}
+  function done(which){if(!flight||which&&which!==flight)return;const f=flight;flight=null;clearTimeout(f.timer);settled.value=true;stopVisual();f.resolve();}
+  function skip(){rumble(false);stage?.skip();if(!closed.value)stage?.setProgress(1);done();}
+  function reset(){skip();settled.value=false;closed.value=true;stage?.reset();poseProxy();}
+  function getMouth(){if(live.value&&stage)return stage.getMouth();const r=box.value?.getBoundingClientRect()||{left:0,top:0,width:0,height:0};return{x:.5,y:.4,left:r.left+r.width*.5,top:r.top+r.height*.4};}
+  function runReal(f){if(!stage||!live.value||flight!==f)return;stopVisual();const progress=clamp((performance.now()-f.start)/Math.max(1,f.duration),0,1);stage.playOpen(f.key,f.duration,progress).then(()=>done(f));}
+  function playOpen(id=current(),duration){if(flight)return flight.promise;if(!mounted||!splitSKU(id))return Promise.resolve();if(id!==latest)pick(id);rumble(false);closed.value=false;let resolve;const promise=new Promise(r=>resolve=r),tier=splitSKU(id).tier,ms=duration??openingTime[tier];const f={key:id,duration:ms,start:performance.now(),resolve,promise,timer:0};flight=f;
+    if(media.matches||document.hidden||!visible||!ms){stage?.setProgress(1);done(f);return promise;}
+    f.timer=setTimeout(()=>{if(flight===f){stage?.skip();stage?.setProgress(1);done(f);}},ms+48);
+    if(live.value)runReal(f);else{if(paper.value?.animate){const frames=Array.from({length:31},(_,i)=>({offset:i/30,transform:paperFrame(i/30,tier)}));fold=paper.value.animate(frames,{duration:ms,easing:'linear'});fold.finished.then(()=>done(f),()=>{});}}return promise;
+  }
+  function initStage(){if(!mounted||stage||booting||deadGL||!visible||document.hidden)return;booting=true;import('./pack-stage.js').then(mod=>{if(!mounted||stage||deadGL||document.hidden||!visible)return;stage=mod.createStage(canvas.value,{input:false,visibility:false});if(!stage){deadGL=true;return;}stage.setVisible(visible&&!document.hidden);if(latest)bind(latest);}).catch(()=>{deadGL=true;}).finally(()=>{booting=false;});}
+  // First paint and capture on the lightweight surface do not wait for environment maps,
+  // shader compilation, the Three import, or a full GLB download.
+  function launch(){if(!visible||document.hidden||!mounted||!latest||deadGL)return;warmModel(latest,'current');if(!stage&&!bootFrame&&!bootTimer&&!booting){bootFrame=requestAnimationFrame(()=>{bootFrame=0;bootTimer=setTimeout(()=>{bootTimer=0;initStage();},0);});}}
+  function display(real){live.value=real;if(real){stopShake();if(shaking)stage?.rumble(true,shaking);if(flight)runReal(flight);else if(!closed.value)stage?.setProgress(1);}else proxyRumble();}
+  function bind(key){const s=stage,seq=++serial,result=s.select(key);s.setView({yaw:relativeYaw,pitch,zoom:zFactor});if(drag)s.beginDrag();if(s.isReady(key)){display(true);return;}display(false);result.then(ok=>{if(!mounted||s!==stage||seq!==serial||key!==latest)return;if(ok){s.setView({yaw:relativeYaw,pitch,zoom:zFactor});display(true);}else{atlas(key);}});}
+  function pick(key=current()){if(!splitSKU(key)||key===latest)return;reset();latest=key;asked='';hasAtlas.value=false;sprite.value=0;relativeYaw=pitch=0;zFactor=1;drag=false;live.value=false;poseProxy();if(mounted){launch();if(stage)bind(key);if(!live.value)atlas(key);}}
+  function visibility(){const on=visible&&!document.hidden;if(!on||media.matches){if(flight)skip();rumble(false);}stage?.setVisible(on);if(on){launch();if(latest&&!live.value)atlas(latest);}}
+  function lost(e){e.preventDefault();if(!mounted||!stage)return;const old=stage;stage=null;serial++;deadGL=true;live.value=false;old.dispose();atlas(latest);proxyRumble();}
+  watch(current,pick);onMounted(()=>{mounted=true;const r=box.value.getBoundingClientRect();visible=r.bottom>0&&r.right>0&&r.left<innerWidth&&r.top<innerHeight;pick(current());unwire=bindGestures(box.value,{enabled:()=>closed.value,turn:adjustYaw,zoom:adjustZoom,grab:()=>{drag=true;stage?.beginDrag();atlas(latest);},release:()=>{drag=false;stage?.endDrag();}});io=new IntersectionObserver(entries=>{visible=entries[entries.length-1].isIntersecting;visibility();});io.observe(box.value);document.addEventListener('visibilitychange',visibility);media.addEventListener('change',visibility);});
+  onUnmounted(()=>{mounted=false;serial++;unwire?.();io?.disconnect();cancelAnimationFrame(bootFrame);clearTimeout(bootTimer);skip();stopShake();document.removeEventListener('visibilitychange',visibility);media.removeEventListener('change',visibility);const s=stage;stage=null;s?.dispose();leaveModel(latest);for(const im of cache.values()){im.onload=im.onerror=null;if(!im.complete)im.removeAttribute('src');}cache.clear();});
+  expose({playOpen,skip,reset,rumble,getMouth,getOpenDuration:()=>openingTime[splitSKU(current())?.tier]||350});
+  return()=>{const key=current(),mode=live.value?'webgl':hasAtlas.value&&sprite.value!==0?'turntable':'poster',base=splitSKU(key)?.tier||'mid';return h('div',{ref:box,class:'nb-pack-avatar',tabindex:0,role:'group','aria-label':material(key)+'，拖动或用方向键旋转，双指或加减键缩放','data-pack-avatar':key,'data-renderer':mode,'data-pose':closed.value?'sealed':'open','data-turn-frame':sprite.value,style:{position:'relative',height:'100%',width:'100%',minWidth:0,isolation:'isolate',overflow:'hidden',touchAction:'none',userSelect:'none',cursor:closed.value?'grab':'default'}},[
+    // Keep the fallback ready for a lost context, but take the entire subtree out of paint when the canvas owns the stage.
+    h('div',{ref:coat,'aria-hidden':'true',style:{...fill,display:mode==='webgl'?'none':'grid',placeItems:'center',containerType:'size'}},[h('div',{ref:paper,style:{position:'relative',width:'min(100cqw,100cqh)',aspectRatio:'1',transform:!closed.value&&settled.value?paperFrame(1,base):'none'}},[
+      h('img',{src:posterURL(key),alt:'',fetchpriority:'high',draggable:false,style:{...fill,objectFit:'contain',display:mode==='poster'?'block':'none'}}),mode==='turntable'?h('span',{class:'nb-turntable',style:{...fill,backgroundImage:`url("${turnURL(key)}")`,backgroundSize:'800% 100%',backgroundPosition:`${sprite.value*100/7}% 50%`,backgroundRepeat:'no-repeat'}}):null])]),
+    h('canvas',{ref:canvas,'aria-hidden':'true',style:{...fill,display:mode==='webgl'?'block':'none'},onWebglcontextlost:lost})]);};
+}});

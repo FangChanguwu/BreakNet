@@ -1,0 +1,5 @@
+/* The draw floor is frameless even before the bag request or the lazy room CSS finishes. */
+main.notez-idle-page .na-shell[data-room="draw"],
+main.notez-idle-page .na-shell[data-room="draw"] :is(.nb-load,.nb-room,.nb-avatar,.nb-pack-avatar){border:0;border-radius:0;background:none;box-shadow:none}
+/* Both poster and WebGL have a baked contact shadow; the old empty plinth duplicates it in between. */
+main.notez-idle-page .na-shell[data-room="draw"] .nb-dais{display:none}

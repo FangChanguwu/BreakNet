@@ -1,0 +1,6 @@
+.print-codex-dialog .codex-close{font:600 1.55rem/1 system-ui;min-height:2.3rem;min-width:2.3rem}
+.print-codex .print-tally{font-size:.88rem;font-weight:650;color:var(--text-secondary,inherit)}.print-codex .codex-rarities button{display:inline-flex;align-items:center;gap:.35rem}
+.print-copy-picker,.print-identity,.print-skill{display:grid;gap:.4rem;min-width:0}
+.print-copy-picker{font-size:.85rem;font-weight:600}.print-copy-select{max-width:100%;min-width:0;color:inherit;background:var(--bg-card,#fff);border:1px solid var(--border-color,#cfced6);padding:.45rem .65rem;border-radius:.55rem;font:inherit}
+.print-identity,.print-skill{margin-block:.8rem}.print-identity strong{font-size:.93rem}.print-identity small{color:var(--text-secondary,inherit)}
+.print-codex-dialog .codex-detail-copy{min-width:0}.print-codex .codex-caption small{font-variant-numeric:tabular-nums}

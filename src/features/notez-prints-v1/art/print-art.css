@@ -1,0 +1,40 @@
+/* Physical process plates. All coordinates are on the 63 × 88 card; the square window is
+   registered with the shared SongTradingCard jacket. No continuous animation or WebGL. */
+.np-surface,.np-print,.np-print>svg,.np-print>i{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:inherit}
+.np-surface{display:block;z-index:3;overflow:hidden;--np-x:var(--pointer-x,0);--np-y:var(--pointer-y,0)}
+.music-card:is(.np-issued,.np-unissued) .music-card-glare{display:none}
+.np-print{display:block;--np-alpha:.60;--np-line:1px;--np-shift:1.5px;--np-size:105%;--np-rim:42%}
+.np-print[data-grade="2"]{--np-alpha:.78;--np-line:1.55px;--np-shift:3.6px;--np-size:111%;--np-rim:52%}
+.np-print[data-grade="3"]{--np-alpha:.92;--np-line:2px;--np-shift:6.4px;--np-size:122%;--np-rim:65%}
+.np-jacket-window{position:absolute;display:block;left:8%;top:15%;width:84%;aspect-ratio:1;overflow:hidden;border-radius:1%}
+.np-jacket-window svg,.np-jacket-window>i,.np-jacket-window .np-diffraction-fan{position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none}
+.np-surface svg :is(path,circle){pointer-events:none}
+/* Sculpted paper: close shadow, opposite lit edge, no halo. */
+.np-die{opacity:var(--np-alpha);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.np-recess{stroke:#25364a;stroke-width:.62;opacity:.8;transform:translate(calc(.39px + var(--np-x)*.35px),calc(.46px + var(--np-y)*.35px))}
+.np-raised{stroke:#faf6df;stroke-width:.32}
+.np-press[data-grade="2"] .np-raised{stroke-width:.41}.np-press[data-grade="3"] .np-raised{stroke-width:.49}
+/* Pearlescent spot ink: transparent colour and printed dots rather than specular shine. */
+.np-ink-screen{opacity:var(--np-alpha)}.np-ink-field{fill:var(--np-pearl);mix-blend-mode:screen;opacity:.74}.np-ink-grain{fill:#e9fff0}
+.np-shell-contour{fill:none;stroke:var(--np-mint);stroke-width:.66;stroke-linecap:round}
+.np-ink-lustre{clip-path:polygon(0 71%,5% 80%,16% 88%,34% 94%,27% 96%,12% 92%,0 85%);background:linear-gradient(calc(121deg + var(--np-phase)),var(--np-mint),#fff7c7 22%,var(--np-lilac) 46%,var(--np-pearl) 64%,#f6fff5 82%,var(--np-mint));background-size:152% 140%;background-position:calc(45% + var(--np-x)*30%) 38%;opacity:calc(var(--np-alpha)*.62)}
+.np-ink-lustre.np-north{clip-path:polygon(100% 5%,100% 13%,89% 26%,93% 14%)}
+.np-ink[data-grade="2"] .np-ink-lustre:not(.np-north){clip-path:polygon(0 63%,5% 73%,18% 84%,42% 92%,33% 97%,15% 93%,0 85%)}
+.np-ink[data-grade="3"] .np-ink-lustre:not(.np-north){clip-path:polygon(0 47%,3% 60%,12% 74%,27% 83%,46% 88%,51% 84%,44% 94%,28% 95%,10% 88%,0 80%)}
+.np-ink[data-grade="3"] .np-north{clip-path:polygon(100% 3%,100% 16%,91% 25%,81% 42%,86% 21%,93% 9%)}
+/* Selective metallisation: differently lit facets and bright sections of the edge rail. */
+.np-metal-die{fill:#ffe49c;stroke:#784a16;stroke-width:.28;filter:drop-shadow(0 .45px .1px #542c16)}
+.np-metal-die path:nth-child(2){fill:#edb74e;stroke:#fff2b3}.np-metal-die path:nth-child(3){fill:#fff2c0;stroke:#b59149}
+.np-print>.np-metal-rail{inset:2.2%;width:auto;height:auto;border-radius:2.5%;padding:var(--np-line);background:linear-gradient(calc(119deg + var(--np-phase)),#603f20 0%,#ffe6a2 15%,#a67638 22%,#ffffd1 25%,#997239 31%,#f6d685 58%,#fffbed 65%,#ae7b43 73%,#fff4b6 88%,#775333);background-size:155% 140%;background-position:calc(45% + var(--np-x)*28%) calc(45% + var(--np-y)*20%);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;clip-path:polygon(0 0,34% 0,0 25%,0 100%,68% 100%,100% 75%,100% 100%,0 100%)}
+.np-foil[data-grade="2"] .np-metal-rail{clip-path:polygon(0 0,58% 0,0 41%,0 100%,50% 100%,100% 60%,100% 100%,0 100%)}.np-foil[data-grade="3"] .np-metal-rail{clip-path:none}
+/* A diffractive plate has line frequency and a fan footprint, unlike the broad pearl screen. */
+.np-prism .np-rainbow-plate{inset:auto -1% -1% auto;width:var(--np-rim);height:80%;clip-path:polygon(100% 0,100% 100%,0 100%,59% 64%,77% 42%);background:repeating-linear-gradient(calc(112deg + var(--np-phase)),#ee7ab8 0%,#d6a6ff 10%,#75d7ef 20%,#93edcf 28%,#ffec93 37%,#ed88a1 48%);background-size:142% 100%;background-position:calc(30% + var(--np-x)*37%) 0;opacity:calc(var(--np-alpha)*.60);mix-blend-mode:screen}
+.np-diffraction-fan{overflow:hidden;clip-path:polygon(79% 30%,100% 13%,100% 100%,33% 100%,61% 76%);opacity:var(--np-alpha)}
+.np-diffraction-rib{display:block;position:absolute;right:5%;bottom:-25%;width:1.55%;height:108%;transform:rotate(calc(var(--a) + var(--np-x)*3deg));transform-origin:50% 95%;background:repeating-linear-gradient(178deg,#ffe088 0 13%,#e58bca 24%,#92ddff 47%,#b1f1bd 62%,#eee6c0 77%);box-shadow:1px 0 #ffffffa1}
+.np-prism[data-grade="3"] .np-interference-wheel{left:auto;right:-9%;top:-10%;width:29%;height:43%;border-radius:50%;background:repeating-radial-gradient(ellipse at 77% 23%,transparent 0 4.2%,var(--np-mint) 4.6% 5.2%,#caaff8 5.5% 6.1%,transparent 6.4% 9%);opacity:.86;transform:rotate(calc(var(--np-phase) + var(--np-y)*6deg))}
+/* Actual refracted copies of the jacket live behind a set of narrow cut apertures. */
+.np-lens-window .np-lens{inset:0;clip-path:polygon(var(--left) 0,calc(var(--left) + var(--slice)) 0,calc(var(--left) - 4%) 100%,calc(var(--left) - var(--slice) - 2%) 100%);background-image:linear-gradient(var(--a),#6983a952,#cdf5f324 36%,#fbffff70 45%,#4a7fba31 50%,#beecff18),var(--np-jacket);background-size:100% 100%,var(--np-size) var(--np-size);background-position:center,calc(58% + var(--np-x)*19%) calc(40% + var(--np-y)*20%);transform:translate(calc(var(--np-x)*var(--np-shift)),calc(var(--np-y)*var(--np-shift)))}
+.np-depth[data-grade="1"] .np-lens-window{opacity:.67}.np-lens-seams{transform:translate(calc(var(--np-x)*var(--np-shift)),calc(var(--np-y)*var(--np-shift)));fill:none}.np-glass-cut{stroke:#efffff;stroke-width:.36;opacity:.82}.np-glass-refract{stroke:#49699c;stroke-width:.48;opacity:.58}
+.np-print>.np-bezel{inset:15% 8% auto;width:84%;height:auto;aspect-ratio:1;border:var(--np-line) solid #c7daeb9c;border-bottom-color:#4554748a;border-right-color:#91ade29e;box-shadow:inset 1.2px 1.2px #fff6,1.2px 1.2px #172c5955;clip-path:polygon(0 0,35% 0,0 32%,0 100%,67% 100%,100% 69%,100% 100%,0 100%)}
+.np-depth[data-grade="3"]>.np-bezel{clip-path:none;border-radius:1%}
+@media(prefers-reduced-motion:reduce){.np-surface{--np-x:0!important;--np-y:0!important}.music-card.np-issued .music-card-face{transform:none!important;transition:none!important}}
